@@ -1,6 +1,6 @@
 # Dinghy API
 
-Everything [platform.c](../firmware/src/platform.c) gives your app. One compilation unit: `dinghy.c` includes
+Everything [platform.c](../firmware/src/platform.c) gives your app. One compilation unit: `tutor.c` includes
 `platform.c` first, so all of this is just there. Nothing here is a library you link against; read the source
 when in doubt, it is short.
 
@@ -131,7 +131,7 @@ A bigger canvas: `#define CV_MAX (240u * 120u)` before `#include "platform.c"` (
 
 **Nothing waits for a redraw.** A canvas goes out by DMA, a strip of 240 x 64 in some 3 ms. Define `LCD_IDLE` before
 `#include "platform.c"` and lcd.c calls it again and again while it waits for the DMA, so your app reads MIDI (or the
-keys) meanwhile; without it, a chord or a fast CC stream lands only after the drawing. `dinghy.c` does it:
+keys) meanwhile; without it, a chord or a fast CC stream lands only after the drawing. `tutor.c` does it:
 
 ```c
 static void app_idle(void);
@@ -158,7 +158,7 @@ static void app_audio(int32_t *out, uint32_t n)
   (one writer each). If a render runs late the sound breaks up; see [RULES.md](RULES.md).
 
 Pitch: a 32-bit phase that wraps is an oscillator with no division at run time: `inc = f * 2^32 / 44100`,
-`ph += inc` each frame. `dinghy.c` keeps a table for one octave and shifts it for the others.
+`ph += inc` each frame. `tutor.c` keeps a table for one octave and shifts it for the others.
 
 ## MIDI
 
@@ -175,7 +175,7 @@ Channel messages come through, and of the system messages the clock and transpor
 note), `0xFA` start, `0xFB` continue, `0xFC` stop (`d1`, `d2` are 0). SysEx is the platform's (the updater) and does
 not reach the app; other system messages are dropped.
 
-A channel of your own, for both ways (`dinghy.c`: PRESETS turns it, OMNI or 1..16, kept in flash):
+A channel of your own, for both ways (`tutor.c`: PRESETS turns it, OMNI or 1..16, kept in flash):
 
 ```c
 if (ch && (st & 15u) != ch - 1u) continue;          /* in: not ours */
@@ -211,7 +211,7 @@ firmware's data or a broken save reads as "nothing saved": start from your defau
 rubbish. Give your fork its own `STORE_MAGIC` (store.h), so it never takes another Dinghy fork's data for its own.
 
 **Save when nothing sounds.** Erasing holds the interrupts off for some 50 ms a sector (a slot: four): the sound
-drops out. `dinghy.c` saves 2 s after the last change, once all voices are silent. Flash wears out after about
+drops out. `tutor.c` saves 2 s after the last change, once all voices are silent. Flash wears out after about
 100,000 erases of a sector: never save in a loop.
 
 ## Memory and flash
@@ -294,7 +294,7 @@ data it is; anything else is cleared once, never read. Its update loader stays d
 ## The kit
 
 What OberVave grew on top of the platform, in headers you include after `platform.c` when you want them
-(`dinghy.c` uses all five; each file's head says the rest). Nothing in `platform.c` depends on them.
+(`tutor.c` uses all five; each file's head says the rest). Nothing in `platform.c` depends on them.
 
 ### kit_clock.h: tempo, transport, MIDI clock sync
 

@@ -1,6 +1,6 @@
 # Licensing
 
-Khoomei is free software under the GNU General Public License, version 3 only (`GPL-3.0-only`, full text in
+DIAL-IN is free software under the GNU General Public License, version 3 only (`GPL-3.0-only`, full text in
 `LICENSE`). You may use, study, change and share it. If you give someone a firmware built from it, give them its
 complete source under the same licence too.
 
@@ -14,19 +14,18 @@ complete source under the same licence too.
 | The update loader's screen: `firmware/loader/ldr_screen.c`, `tests/ldr_screen_test.c` | Copyright (C) 2026 zvenson (from OberVave, the Firmware Hub's look); the idea, a loader that draws, its 5 x 7 letters and the order of things from [Skiff](https://github.com/illuminus5/skiff) by illuminus5, GPL-3.0 |
 | From OberVave: the storage (blobs, slots), `LCD_IDLE`, the SMK-37 wiring of `platform.c`, `store.h`, the pad event queue in `smk_input.h`, `tests/smk_flash_test.c`, `tests/run_tests.sh`, the CI workflow | Copyright (C) 2026 zvenson |
 | From OberVave (0.6): `firmware/src/kit_clock.h` (the MIDI clock lock), `kit_midi.h`, `kit_backup.h`, `kit_link.h`, `kit_mirror.h` and the mirror hooks in `lcd.c`, `MIDI_RT_HOOK` in `usb.c` and `midi_uart.c`; `tests/clock_sync_test.py`, `tests/backup_test.c` | Copyright (C) 2026 zvenson; the backup asked for by dmochen (zvenson/obervave#15) |
-| The throat singing voice `firmware/src/throat.h`, `throat_sine.h`, and the Khoomei app in `firmware/src/dinghy.c` | Copyright (C) 2026 chughes87 |
-| The app it grew from (`dinghy.c`, [Dinghy](https://github.com/zvenson/dinghy)), the wiring `platform.c`, the host mode `tests/`, the docs | zvenson |
+| The teaching synth `firmware/src/synth.h`, `synth_tables.h`, `sine.h` (from Khoomei), `tools/gen_synth_tables.py`, the course `firmware/src/lessons.h` (original lesson content), the DIAL-IN app `firmware/src/tutor.c`, `tests/synth_test.c`, `tests/scripts/course.txt` | Copyright (C) 2026 chughes87 |
+| The app it grew from (`tutor.c` began as `dinghy.c`, [Dinghy](https://github.com/zvenson/dinghy)), the wiring `platform.c`, the host mode `tests/`, the docs | zvenson |
 
 ## Third-party material
 
 | What | Licence | Where |
 | --- | --- | --- |
 | The screen mirror: `firmware/src/screen_mirror/` (`screen_mirror.c`, `.h`), Copyright (c) 2026 Patrick F. Kellogg, for his [FM-1 Mirror](https://github.com/pfkellogg/fm1-mirror) app | MIT | `firmware/src/screen_mirror/LICENSE` |
-| VOWEL's FOF voice (`throat.h`'s `th_fof`, and the tables in `throat_fof.h`: the grain's decays, window and breath, the five vowels' formants on Catmull-Rom splines), after [MonkSynth](https://github.com/JonET/monksynth) by Jonathan Taylor (via [MONK-1](https://github.com/charlesvestal/fm1-monk)) | MIT | <https://github.com/JonET/monksynth> |
-| REVERB's structure (`firmware/src/reverb.h`: eight combs and four allpasses a side, their lengths): Freeverb by Jezar at Dreampoint; the integer code is Khoomei's | public domain | <https://ccrma.stanford.edu/~jos/pasp/Freeverb.html> |
+| REVERB's structure (`firmware/src/reverb.h`: eight combs and four allpasses a side, their lengths): Freeverb by Jezar at Dreampoint; the integer code is Khoomei's (chughes87); kept for a later chapter, not built in yet | public domain | <https://ccrma.stanford.edu/~jos/pasp/Freeverb.html> |
 | Terminus font 8x16 (ter-u16n), rendered into `firmware/gen/felucca_font.h` | SIL OFL 1.1 | `assets/fonts/Terminus-LICENSE.txt` |
 | JieLi AC79 SDK: `uboot.boot`, `cfg_tool.bin`, `eq_cfg_hw.bin` are read from your SDK checkout at build time and placed in the package; no SDK files are in this tree | Apache-2.0 | <https://gitee.com/Jieli-Tech/fw-AC79_AIoT_SDK> |
 
 ## The logo
 
-Dinghy's logo (the designburg signet, all rights reserved) is not part of this tree. Khoomei has no logo yet.
+Dinghy's logo (the designburg signet, all rights reserved) is not part of this tree. DIAL-IN has no logo yet.

@@ -18,7 +18,7 @@
 #include <stdint.h>
 
 #ifndef STORE_MAGIC
-#define STORE_MAGIC 0x4D4F484Bu                 /* "KHOM": Khoomei's own settings and blobs (slots: "SLOT") */
+#define STORE_MAGIC 0x4C414944u                 /* "DIAL": DIAL-IN's own settings (slots: "SLOT") */
 #endif
 #define NBLOB 8u                                /* blobs: one 4 KiB sector each */
 #define NSLOT 8u                                /* slots: SLOT_SECT sectors each, for something bigger (samples, songs) */

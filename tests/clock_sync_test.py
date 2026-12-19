@@ -19,7 +19,7 @@ def build():
     exe = OUT / "dinghy-clock"
     subprocess.run(["cc", "-O2", "-w", "-DDINGHY_HOST", "-D" + TRACE, '-DAPP_VER="test"', "-I" + str(ROOT / "firmware/hal"),
                     "-I" + str(ROOT / "firmware/src"), "-I" + str(ROOT / "firmware/gen"),
-                    "-o", str(exe), str(ROOT / "firmware/src/dinghy.c")], check=True)
+                    "-o", str(exe), str(ROOT / "firmware/src/tutor.c")], check=True)
     return exe
 
 
