@@ -10,7 +10,7 @@
  *   PRESETS    turned: the previous / next chapter
  *   PLAY       the demo: a short phrase on the TARGET, then on YOURS
  *   REC        check: every control within reach passes; a miss says which way to go. After a pass REC goes on
- *   ARP        FREE PLAY: the whole synth on the knobs (KNOB 1 WAVE, 2 CUTOFF, 3 RESONANCE, 4 VOLUME); ENV there
+ *   ARP        FREE PLAY: the whole synth on the knobs (KNOB 1 WAVE, 2 CUTOFF, 3 RESONANCE); ENV there
  *              puts the envelope on them (ATTACK, DECAY, SUSTAIN, RELEASE); ARP again = back to the course
  *   OCT- OCT+  the octave
  *   GLO        the GLOBAL page: KNOB 1 MIDI channel, SELECT pressed = VIBE LINK OFF > ON > CONTROL (FM-1)
@@ -117,6 +117,7 @@ static void set_check(void)
     if (set.cur >= NLESSON) set.cur = 0;
     for (i = 0; i < MAX_LESSON; i++) if (set.stars[i] > 3u) set.stars[i] = 0;
     for (i = 0; i < SY_NP; i++) if (set.freep.p[i] > SY_PMAX[i]) set.freep.p[i] = SY_PMAX[i];
+    set.freep.p[SY_VOLUME] = 100;               /* (no knob turns it: MASTER is the volume) */
 }
 static void set_load(void)
 {
@@ -284,7 +285,7 @@ static void draw_controls(void)                 /* the knobs of this challenge (
         cv_begin(240, 36, C_BLACK);
         for (k = 2u * h; k < 2u * h + 2u; k++) {
             int32_t y = (int32_t)(k - 2u * h) * 18;
-            if (mode) draw_value_row(y, k, free_param(k), &freep, 1, 0);
+            if (mode) { if (free_param(k) != NO_P) draw_value_row(y, k, free_param(k), &freep, 1, 0); }
             else if (l->live[k] != NO_P) draw_value_row(y, k, l->live[k], &yours, l->show, miss[k]);
         }
         cv_blit(0, 140u + 36u * h);
@@ -353,7 +354,7 @@ static void turn(sy_patch_t *pt, uint32_t p, int32_t e)   /* a knob's detents on
 }
 static uint32_t free_param(uint32_t k)          /* free play's knob k */
 {
-    static const uint8_t TONE[4] = {SY_WAVE, SY_CUTOFF, SY_RESO, SY_VOLUME};
+    static const uint8_t TONE[4] = {SY_WAVE, SY_CUTOFF, SY_RESO, NO_P}   /* (the volume is MASTER's) */;
     return mode == 2u ? SY_ATTACK + k : TONE[k];
 }
 
@@ -439,7 +440,7 @@ static void app_main(void)
             if (mode) {                         /* FREE PLAY: the whole synth */
                 if (b & (1u << BTN_ENV)) { mode = mode == 1u ? 2u : 1u; redraw = ~0u; }
                 for (k = 0; k < 4u; k++)
-                    if ((e = link_enc_take(ENCS[k])) != 0) { turn(&freep, free_param(k), e); chg = 1; }
+                    if ((e = link_enc_take(ENCS[k])) != 0 && free_param(k) != NO_P) { turn(&freep, free_param(k), e); chg = 1; }
                 if (chg) { set.freep = freep; dirty = 1; t_change = fm1_ms; redraw |= 2u; }
             } else {                            /* the course */
                 const lesson_t *l = &LESSONS[set.cur];

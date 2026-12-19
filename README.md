@@ -21,7 +21,7 @@ which way to go ("too dark", "rings too long").
 | **PRESETS** (turn) | the previous / next chapter |
 | **PLAY** | the demo: a short phrase on the TARGET, then on YOURS |
 | **REC** | check. A pass gives stars (3 on the first try, 2 on the second, 1 after) and REC again goes on; a miss marks the control in red and says which way to go |
-| **ARP** | FREE PLAY: the whole synth on the knobs (WAVE, CUTOFF, RESONANCE, VOLUME); **ENV** there swaps in the envelope (ATTACK, DECAY, SUSTAIN, RELEASE). ARP again returns to the course |
+| **ARP** | FREE PLAY: the whole synth on the knobs (WAVE, CUTOFF, RESONANCE; MASTER is the volume, as everywhere); **ENV** there swaps in the envelope (ATTACK, DECAY, SUSTAIN, RELEASE). ARP again returns to the course |
 | **OCT- OCT+**, **GLO** | octave; the GLOBAL page (MIDI channel, VIBE LINK) |
 
 MIDI in over USB and the TRS jack: notes, pitch bend, sustain, CC 7. Progress and free play's patch are kept in flash.
