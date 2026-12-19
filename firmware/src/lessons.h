@@ -22,14 +22,14 @@ static const char *const CHAPTER[] = {"BASICS", "CUTOFF", "RESONANCE", "ENVELOPE
 
 /*                                              WAVE        CUT  RES  ATT  DEC  SUS  REL  VOL */
 static const lesson_t LESSONS[] = {
-    {0, "LOUDER", "MATCH HOW LOUD IT IS", {SY_VOLUME, NO_P, NO_P, NO_P}, 12, 1,
-        {{SY_SAW_W,    100,  10,   0,  60, 127,  25,  45}}, {{SY_SAW_W,    100,  10,   0,  60, 127,  25, 110}}},
     {0, "SHAPES", "SINE IS PURE, SAW IS BUZZY", {SY_WAVE, NO_P, NO_P, NO_P}, 0, 1,
         {{SY_SINE_W,   127,   0,   0,  60, 127,  25, 100}}, {{SY_SAW_W,    127,   0,   0,  60, 127,  25, 100}}},
     {0, "HOLLOW", "SQUARE IS HOLLOW, LIKE A REED", {SY_WAVE, NO_P, NO_P, NO_P}, 0, 1,
         {{SY_SAW_W,    127,   0,   0,  60, 127,  25, 100}}, {{SY_SQUARE_W, 127,   0,   0,  60, 127,  25, 100}}},
-    {0, "BY EAR", "NOW WITHOUT THE NAMES", {SY_WAVE, SY_VOLUME, NO_P, NO_P}, 12, 0,
-        {{SY_SQUARE_W, 127,   0,   0,  60, 127,  25,  60}}, {{SY_TRI_W,    127,   0,   0,  60, 127,  25, 100}}},
+    {0, "SOFT", "TRIANGLE IS SOFT, NEAR A SINE", {SY_WAVE, NO_P, NO_P, NO_P}, 0, 1,
+        {{SY_SQUARE_W, 127,   0,   0,  60, 127,  25, 100}}, {{SY_TRI_W,    127,   0,   0,  60, 127,  25, 100}}},
+    {0, "BY EAR", "NOW WITHOUT THE NAMES", {SY_WAVE, NO_P, NO_P, NO_P}, 0, 0,
+        {{SY_TRI_W,    127,   0,   0,  60, 127,  25, 100}}, {{SY_SQUARE_W, 127,   0,   0,  60, 127,  25, 100}}},
 
     {1, "DARKER", "LOWER CUTOFF, FEWER HIGHS", {SY_CUTOFF, NO_P, NO_P, NO_P}, 10, 1,
         {{SY_SAW_W,    115,  10,   0,  60, 127,  25, 100}}, {{SY_SAW_W,     55,  10,   0,  60, 127,  25, 100}}},

@@ -6,14 +6,14 @@
 # REC too early: a miss and its hint
 4000 btn 13
 4100 shot
-# louder, check again: passed (2 stars), REC = the next challenge
-4500 enc 2 33
+# sine -> saw, check again: passed (2 stars), REC = the next challenge
+4500 enc 2 2
 4700 btn 13
 4800 shot
 5000 btn 13
 5100 shot
-# SHAPES: sine -> saw, play a key, check
-5300 enc 2 2
+# HOLLOW: saw -> square, play a key, check
+5300 enc 2 1
 5400 keys 0x80
 5900 keys 0
 6000 btn 13
