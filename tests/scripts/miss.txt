@@ -1,0 +1,22 @@
+# a miss shows your value and the target (orange) on each control: the four BASICS passed, then DARKER missed;
+# SELECT keeps them up, a knob turned clears them
+300 enc 2 2
+400 btn 13
+500 btn 13
+600 enc 2 1
+700 btn 13
+800 btn 13
+900 enc 2 -2
+1000 btn 13
+1100 btn 13
+1200 enc 2 2
+1300 btn 13
+1400 btn 13
+1600 enc 2 -10
+1700 btn 13
+1800 shot
+2000 btn 3
+2100 shot
+2300 enc 2 -20
+2400 shot
+2600 end

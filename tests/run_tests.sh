@@ -25,6 +25,7 @@ run "SMK-37: velocity, a pad, an outer key, the pitch wheel" env BOARD=smk37 sh 
 run "FM-1 basics: GLOBAL page, click, PLAY, a MIDI clock, bend, sustain, CC 7, all notes off" sh tests/run_host.sh tests/scripts/basics.txt
 run "MIDI clock sync: locked to a master for 5 minutes, no drift (kit_clock.h)" python3 tests/clock_sync_test.py
 run "FM-1 course: the demo, a miss and its hint, a pass, the next challenge, free play" sh tests/run_host.sh tests/scripts/course.txt
+run "FM-1 a miss: yours > target on each control, kept over SELECT, cleared by a knob" sh tests/run_host.sh tests/scripts/miss.txt
 $CC -Ifirmware/src -o "$OUT/synth_test" tests/synth_test.c
 run "synth and course: the filter darkens, resonance stays bounded, the envelope ends, every challenge is winnable" "$OUT/synth_test"
 $CC -Ifirmware/hal -Ifirmware/src -o "$OUT/backup_test" tests/backup_test.c

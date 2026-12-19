@@ -259,7 +259,8 @@ static void draw_lesson(void)                   /* the chapter, the title, the t
     draw_stars(p, set.stars[set.cur]);
     draw_text_box(0, 66, 240, &FONT_S, s, C_ACC, 1);
     draw_text_box(0, 84, 240, &FONT_L, l->title, C_WHITE, 1);
-    draw_text_box(0, 118, 240, &FONT_S, l->tip, C_TXT, 1);
+    if (verdict == 1u) draw_text_box(0, 118, 240, &FONT_S, "YOURS > TARGET", C_TGT, 1);
+    else draw_text_box(0, 118, 240, &FONT_S, l->tip, C_TXT, 1);
 }
 
 static uint32_t free_param(uint32_t k);
@@ -270,6 +271,22 @@ static void draw_value_row(int32_t y, uint32_t k, uint32_t p, const sy_patch_t *
     q = put(q, " ");
     put(q, SY_PNAME[p]);
     cv_text(8, y, &FONT_S, s, mk == 0u ? C_TXT : C_BAD);
+    if (verdict == 1u && !mode) {               /* after a miss: yours, then the target (orange) */
+        int32_t x;
+        if (p == SY_WAVE) {
+            x = cv_text(112, y, &FONT_S, SY_WNAME[yours.p[p] % SY_NWAVE], mk ? C_BAD : C_OK);
+            x = cv_text(x + 4, y, &FONT_S, ">", C_OFF);
+            cv_text(x + 4, y, &FONT_S, SY_WNAME[target.p[p] % SY_NWAVE], C_TGT);
+        } else {
+            char v[8];
+            put_u(v, yours.p[p]);
+            x = cv_text(136, y, &FONT_S, v, mk ? C_BAD : C_OK);
+            x = cv_text(x + 8, y, &FONT_S, ">", C_OFF);
+            put_u(v, target.p[p]);
+            cv_text(x + 8, y, &FONT_S, v, C_TGT);
+        }
+        return;
+    }
     if (!show) { cv_text(150, y, &FONT_S, "BY EAR", C_OFF); return; }
     if (p == SY_WAVE) { cv_text(120, y, &FONT_S, SY_WNAME[pt->p[p] % SY_NWAVE], C_ACC); return; }
     cv_rect(120, y + 4, 112, 8, RGB(40, 44, 48));
@@ -308,7 +325,7 @@ static void draw_side(void)                     /* TARGET / YOURS, and the verdi
         draw_text_box(0, 220, 240, &FONT_S, s, C_OK, 1);
         return;
     }
-    if (verdict == 1u) {
+    if (verdict == 1u && !side) {
         for (k = 0; k < 4u; k++)
             if (miss[k]) { draw_text_box(0, 220, 240, &FONT_S, HINT[l->live[k]][miss[k] - 1u], C_BAD, 1); return; }
     }
@@ -447,10 +464,10 @@ static void app_main(void)
                 for (k = 0; k < 4u; k++)
                     if ((e = link_enc_take(ENCS[k])) != 0 && l->live[k] != NO_P) {
                         turn(&yours, l->live[k], e);
-                        side = 0; verdict = 0; demo_on = 0;
-                        redraw |= 6u;
+                        side = 0; demo_on = 0;
+                        if (verdict) { verdict = 0; redraw = ~0u; } else redraw |= 6u;
                     }
-                if (b & (1u << BTN_SEL)) { side ^= 1u; demo_on = 0; if (verdict == 1u) verdict = 0; redraw |= 4u; }
+                if (b & (1u << BTN_SEL)) { side ^= 1u; demo_on = 0; redraw |= 4u; }   /* (a miss's values stay up) */
                 if (b & (1u << BTN_PLAY)) { demo_on = 1; demo_t = fm1_ms; nheld = 0; }
                 if (b & (1u << BTN_REC)) {
                     if (verdict == 2u && set.cur + 1u < NLESSON) lesson_open(set.cur + 1u);

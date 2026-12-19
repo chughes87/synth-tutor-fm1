@@ -20,7 +20,7 @@ which way to go ("too dark", "rings too long").
 | **SELECT** (turn) | the previous / next challenge (up to the first one you have not passed) |
 | **PRESETS** (turn) | the previous / next chapter |
 | **PLAY** | the demo: a short phrase on the TARGET, then on YOURS |
-| **REC** | check. A pass gives stars (3 on the first try, 2 on the second, 1 after) and REC again goes on; a miss marks the control in red and says which way to go |
+| **REC** | check. A pass gives stars (3 on the first try, 2 on the second, 1 after) and REC again goes on; a miss shows each control as yours > target (the target in orange), marks the wrong ones in red and says which way to go, until you turn a knob |
 | **ARP** | FREE PLAY: the whole synth on the knobs (WAVE, CUTOFF, RESONANCE; MASTER is the volume, as everywhere); **ENV** there swaps in the envelope (ATTACK, DECAY, SUSTAIN, RELEASE). ARP again returns to the course |
 | **OCT- OCT+**, **GLO** | octave; the GLOBAL page (MIDI channel, VIBE LINK) |
 
