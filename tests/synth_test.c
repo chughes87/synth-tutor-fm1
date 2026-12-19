@@ -42,6 +42,12 @@ int main(void)
     sy_patch_t p = SY_INIT;
     uint32_t zc_hi, zc_lo, c, i, k;
     int32_t pk, tail;
+    {                                           /* the audio runs before app_main sets up the voice: silent, no crash */
+        static sy_t z;
+        buf[0] = 0;
+        sy_render(&z, buf, 64, 32767);
+        CHECK(buf[0] == 0, "an unset voice should be silent");
+    }
     /* the filter: a saw at 110 Hz, cutoff open vs low: fewer zero crossings (fewer highs) when low */
     p.p[SY_RESO] = 0;
     p.p[SY_CUTOFF] = 127; render(&p, SY_HZ(110), 22050, 22050, &zc_hi, 0);
