@@ -1,6 +1,6 @@
 /* SPDX-License-Identifier: GPL-3.0-only */
-/* throat_sine.h: one sine cycle, 1024 steps + the wrap, Q15 (generated: round(32767 sin(2 pi i / 1024))) */
-static const int16_t TH_SINE[1025] = {
+/* sine.h: one sine cycle, 1024 steps + the wrap, Q15 (generated: round(32767 sin(2 pi i / 1024))) */
+static const int16_t SY_SINE[1025] = {
     0, 201, 402, 603, 804, 1005, 1206, 1407, 1608, 1809, 2009, 2210,
     2410, 2611, 2811, 3012, 3212, 3412, 3612, 3811, 4011, 4210, 4410, 4609,
     4808, 5007, 5205, 5404, 5602, 5800, 5998, 6195, 6393, 6590, 6786, 6983,

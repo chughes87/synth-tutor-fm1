@@ -1,0 +1,27 @@
+# DIAL-IN's course, the first two challenges (FM-1 ids: SEL 3, ENV 4, ARP 10, PLAY 12, REC 13; KNOB 1 = enc 2)
+# PLAY: the demo, TARGET then YOURS
+300 btn 12
+1000 shot
+3000 shot
+# REC too early: a miss and its hint
+4000 btn 13
+4100 shot
+# louder, check again: passed (2 stars), REC = the next challenge
+4500 enc 2 33
+4700 btn 13
+4800 shot
+5000 btn 13
+5100 shot
+# SHAPES: sine -> saw, play a key, check
+5300 enc 2 2
+5400 keys 0x80
+5900 keys 0
+6000 btn 13
+6100 shot
+# FREE PLAY, its envelope page
+6500 btn 10
+6600 shot
+6800 btn 4
+6900 shot
+7000 btn 10
+7500 end

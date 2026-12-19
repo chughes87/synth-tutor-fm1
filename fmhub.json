@@ -1,13 +1,11 @@
 {
-  "displayname": "Khoomei",
-  "what": "Tuvan throat singing: a drone with a sharp whistle that picks out single harmonics. Khoomei, sygyt and kargyraa styles; keys above the drone play its overtones. Hold and latch modes, MonkSynth-style vowels, sub-octave, gravel, vibrato, vowel drift and reverb.",
+  "displayname": "DIAL-IN",
+  "what": "Learn sound design by ear: the FM-1 plays a target sound and you recreate it with the knobs. Sixteen challenges in four chapters (basics, cutoff, resonance, envelope) with hints and stars, and a free-play synth.",
   "kinds": [
     "synth"
   ],
   "author": "chughes87",
   "image": "docs/screen.png",
-  "color": "#E8B030",
-  "sounds": "none",
-  "verify": "hub-14e268c6",
-  "play": "https://joakimeriksson.github.io/fm1-emu/?package=https://chughes87.github.io/khoomei-fm1/install/khoomei.fwsc&name=Khoomei"
+  "color": "#40C8BE",
+  "sounds": "none"
 }
