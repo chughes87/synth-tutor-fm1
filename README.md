@@ -30,7 +30,7 @@ MIDI in over USB and the TRS jack: notes, pitch bend, sustain, CC 7. Progress an
 
 | Chapter | Challenges |
 | --- | --- |
-| BASICS | LOUDER, SHAPES, HOLLOW, BY EAR |
+| BASICS | SHAPES, HOLLOW, SOFT, BY EAR |
 | CUTOFF | DARKER, BRIGHTER, MUFFLED, TONE |
 | RESONANCE | A PEAK, RING, A HINT, SQUELCH |
 | ENVELOPE | SWELL, TAIL, PLUCK, PAD |

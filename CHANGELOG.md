@@ -8,4 +8,4 @@ DIAL-IN releases. Identity: FM-1_946650 (SMK-37 Pro_946650) in every release.
 teaching synth: one oscillator (sine, triangle, saw, square; saw and square band-limited), a resonant low-pass and an
 ADSR. The course: sixteen challenges in four chapters (BASICS, CUTOFF, RESONANCE, ENVELOPE), each a TARGET sound to
 match on up to four knobs, with a demo (PLAY), a check (REC) that names which way to go on a miss, stars for passing
-on the first, second or a later try, and progress kept in flash under its own store tag ("DIAL"). FREE PLAY on ARP.
+on the first, second or a later try (BASICS is all waveforms: no volume challenges), and progress kept in flash under its own store tag ("DIAL"). FREE PLAY on ARP.
