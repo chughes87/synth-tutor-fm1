@@ -34,7 +34,7 @@ static void clock_rt(uint32_t st);
 /* ---- the sound (runs in the audio ISR: keep it short, no flash, no screen) */
 #include "synth.h"
 #include "lessons.h"
-static sy_t sy;
+static sy_t sy;                                 /* (patch 0 until app_main: sy_render stays silent) */
 static sy_patch_t target, yours, freep;         /* the challenge's two sides; free play's own */
 static volatile int32_t wheel_q12;              /* the SMK-37's pitch wheel, 1/4096 semitone */
 static volatile uint32_t note_inc_now;          /* the note, unbent (main loop) */

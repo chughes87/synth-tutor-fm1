@@ -122,8 +122,11 @@ static void sy_control(sy_t *s, const sy_patch_t *p)   /* every SY_SUB frames: t
 static void sy_render(sy_t *s, int32_t *out, uint32_t n, int32_t vol)
 {
     const sy_patch_t *p = s->patch;
-    uint32_t i, wave = p->p[SY_WAVE] % SY_NWAVE;
-    int32_t gain = vol * (int32_t)p->p[SY_VOLUME] * (int32_t)p->p[SY_VOLUME] / (127 * 127);   /* (fits 32 bits) */
+    uint32_t i, wave;
+    int32_t gain;
+    if (!p) return;                             /* (the audio starts before app_main has set up the voice) */
+    wave = p->p[SY_WAVE] % SY_NWAVE;
+    gain = vol * (int32_t)p->p[SY_VOLUME] * (int32_t)p->p[SY_VOLUME] / (127 * 127);   /* (fits 32 bits) */
     for (i = 0; i < n; i++) {
         int32_t x, high, y, e, k;
         if (!s->sub) {
